@@ -1,6 +1,6 @@
 {
   "name": "GeoRiva CDS",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "GeoRiva plugin for downloading and ingesting Copernicus Climate Data Store (CDS) data. Ships a reusable CDS fetch strategy and a CMIP6 (C3S Interactive Climate Atlas) data feed; designed to be extended to ERA5 and other CDS datasets.",
   "author": "WMO RAF",
   "author_url": "https://github.com/wmo-raf",
