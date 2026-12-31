@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "georiva-source-cds"
-version = "0.0.1"
+version = "0.0.2"
 description = "GeoRiva plugin for Copernicus CDS data (CMIP6 C3S Atlas, extensible)."
 requires-python = ">=3.10"
 license = { text = "MIT" }
