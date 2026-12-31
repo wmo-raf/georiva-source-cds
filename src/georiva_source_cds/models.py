@@ -269,14 +269,13 @@ class CMIP6DataFeed(DataFeed, TimeStampedModel):
     
     country = CountryField(
         blank=True,
-        help_text="Country to subset to. Its bounding box is resolved automatically "
-                  "via django-countries-geoextent. Leave blank to use a custom bounding "
-                  "box below, or neither for the full global domain.",
+        help_text="Fetch this country's bounding box. Not used if a custom bounding box is given "
+                  "below. Leave both blank to fetch the whole world.",
     )
-    north = models.FloatField(null=True, blank=True, help_text="North latitude (custom bbox; overrides country).")
-    south = models.FloatField(null=True, blank=True, help_text="South latitude (custom bbox; overrides country).")
-    west = models.FloatField(null=True, blank=True, help_text="West longitude (custom bbox; overrides country).")
-    east = models.FloatField(null=True, blank=True, help_text="East longitude (custom bbox; overrides country).")
+    north = models.FloatField(null=True, blank=True, help_text="Latitude, -90 to 90. Give all four edges, or none.")
+    south = models.FloatField(null=True, blank=True, help_text="Latitude, -90 to 90. Give all four edges, or none.")
+    west = models.FloatField(null=True, blank=True, help_text="Longitude, -180 to 180. Give all four edges, or none.")
+    east = models.FloatField(null=True, blank=True, help_text="Longitude, -180 to 180. Give all four edges, or none.")
     
     bias_adjustment = models.CharField(
         max_length=10,
@@ -308,7 +307,7 @@ class CMIP6DataFeed(DataFeed, TimeStampedModel):
                 FieldPanel("west"),
                 FieldPanel("east"),
             ],
-            heading="Spatial subset — custom bounding box (optional, overrides country)",
+            heading="Spatial subset — custom bounding box (optional, used instead of the country)",
         ),
         MultiFieldPanel(
             [
